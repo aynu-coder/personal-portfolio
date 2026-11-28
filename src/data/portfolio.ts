@@ -14,7 +14,8 @@ export interface CreativeWork {
   title: string;
   category: string;
   description: string;
-  imageHint: string;
+  images: string[];
+  imageHint?: string;
   behanceUrl: string;
 }
 
@@ -136,45 +137,69 @@ export const projects: Project[] = [
 
 export const creativeWorks: CreativeWork[] = [
   {
-    title: 'Brand Identity Design',
-    category: 'Branding',
-    description: 'Complete brand identity system including logo design, color palette, and typography guidelines.',
-    imageHint: 'Brand identity mockup showing logo, color palette, and typography on a clean background',
-    behanceUrl: 'https://www.behance.net/aynuaynu1',
-  },
-  {
-    title: 'Logo Design Collection',
+    title: 'BRAVO Logo',
     category: 'Logo Design',
-    description: 'A series of custom logo designs created for various clients and personal projects.',
-    imageHint: 'Collection of logo designs displayed on a grid background',
+    description:
+      'The BRAVO logo represents growth, vision, and forward movement. Its bold geometric mark supports the message “Build Bold Beyond,” expressing innovation and continuous progress.',
+    images: [
+      '/images/portfolio/design/bravo1.png',
+      '/images/portfolio/design/bravo2.jpg',
+    ],
     behanceUrl: 'https://www.behance.net/aynuaynu1',
   },
   {
-    title: 'Book Cover Design',
-    category: 'Print Design',
-    description: 'Book cover design project featuring custom typography and illustration work.',
-    imageHint: 'Book cover design mockup showing front cover with typography and illustration',
+    title: 'Ethio Green Organic Fertilizer',
+    category: 'Packaging & Sticker Design',
+    description:
+      'Packaging and label concepts for Ethio Green organic fertilizer. A fresh green palette, plant imagery, and a natural seal communicate sustainable growing, with the brand identity carried across multiple package formats.',
+    images: [
+      '/images/portfolio/design/Ethio%20green1.jpg',
+      '/images/portfolio/design/ethio%20green%202.png',
+    ],
     behanceUrl: 'https://www.behance.net/aynuaynu1',
   },
   {
-    title: 'Business Card Design',
-    category: 'Print Design',
-    description: 'Professional business card design with modern layout, typography, and print-ready specifications.',
-    imageHint: 'Business card design mockup showing front and back on a textured surface',
+    title: 'Bridgeport Consulting Logo',
+    category: 'Logo Design',
+    description:
+      'A modern logo combining “B” and “E” to represent connection and strategic alignment. The design reflects Bridgeport’s goal of bridging gaps and driving business growth.',
+    images: [
+      '/images/portfolio/design/bridgeport1.png',
+      '/images/portfolio/design/bridgeeport2.jpg',
+    ],
     behanceUrl: 'https://www.behance.net/aynuaynu1',
   },
   {
-    title: 'Advertising Graphics',
-    category: 'Advertising',
-    description: 'Promotional advertising graphics created for social media campaigns and print materials.',
-    imageHint: 'Advertising graphic design showing promotional poster with bold typography and imagery',
+    title: 'Plocolo Book Cover',
+    category: 'Book Cover Design',
+    description:
+      'A vibrant book cover concept combining expressive imagery and brush-inspired elements to celebrate creativity and encourage young readers’ self-expression.',
+    images: [
+      '/images/portfolio/design/plocolo.jpg',
+      '/images/portfolio/design/plocolo2.png',
+    ],
     behanceUrl: 'https://www.behance.net/aynuaynu1',
   },
   {
-    title: 'Poster Design Series',
-    category: 'Print Design',
-    description: 'Creative poster series exploring visual communication through composition and color.',
-    imageHint: 'Poster design displayed on a wall showing bold visual composition',
+    title: 'FZ Advert',
+    category: 'Advertising & Branding',
+    description:
+      'A distinctive visual identity for FZ Advert, pairing a black-and-gold palette with a prominent emblem and clear contact details to create a polished, memorable presentation.',
+    images: [
+      '/images/portfolio/design/fz%20advert1.jpg',
+      '/images/portfolio/design/fz%20advert%202.jpg',
+    ],
+    behanceUrl: 'https://www.behance.net/aynuaynu1',
+  },
+  {
+    title: 'LELACON Logo',
+    category: 'Logo Design',
+    description:
+      'The LELACON logo expresses strength, structure, and progress in construction. Its architectural “L” symbol and directional forms suggest forward movement, while bold yellow brings energy and visibility.',
+    images: [
+      '/images/portfolio/design/lelancon1.png',
+      '/images/portfolio/design/lelancon2.png',
+    ],
     behanceUrl: 'https://www.behance.net/aynuaynu1',
   },
 ];

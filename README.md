@@ -21,7 +21,8 @@ The project uses the following technologies, based on the existing project files
 - `src/components/` — reusable sections including Navbar, Hero, Projects, Creative Work, Skills, Contact, and Footer
 - `src/index.css` — global styles and Tailwind-based design setup
 - `package.json` — project scripts and dependencies
-- `public/images/portfolio/` — image folders for storing project and creative work assets
+- `public/images/portfolio/design/` — local images used by the graphic design and branding gallery
+- `public/images/portfolio/websites/` — website project images
 
 ## Portfolio Sections
 
