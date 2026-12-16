@@ -1,25 +1,27 @@
-import { useState } from 'react';
-import { ExternalLink, Github, ChevronDown, Check } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, ExternalLink, Github } from 'lucide-react';
 import { projects, type Project } from '@/data/portfolio';
+import { useSectionMotion } from '@/hooks/useSectionMotion';
 
 export function Projects() {
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useSectionMotion(sectionRef);
 
   return (
-    <section id="work" className="bg-cream-50 py-20 lg:py-28">
+    <section ref={sectionRef} id="work" className="bg-cream-50 py-20 lg:py-28">
       <div className="mx-auto max-w-content px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-amber-400">
+            <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-amber-400">
               Software Projects
             </p>
-            <h2 className="section-heading mt-3 text-3xl text-ink-50 sm:text-4xl lg:text-5xl">
+            <h2 data-reveal className="section-heading mt-3 text-3xl text-ink-50 sm:text-4xl lg:text-5xl">
               Selected engineering work
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-ink-400">
-            Projects from my GitHub, built across internships, coursework, and
-            self-directed learning. Every link points to the actual repository.
+          <p data-reveal className="max-w-sm text-sm leading-relaxed text-ink-400">
+            A few projects I have built across hospitality, agriculture, travel,
+            social media, and online shopping.
           </p>
         </div>
 
@@ -28,10 +30,6 @@ export function Projects() {
             <ProjectCard
               key={project.title}
               project={project}
-              isExpanded={expanded === project.title}
-              onToggle={() =>
-                setExpanded((cur) => (cur === project.title ? null : project.title))
-              }
             />
           ))}
         </div>
@@ -54,27 +52,117 @@ export function Projects() {
 
 function ProjectCard({
   project,
-  isExpanded,
-  onToggle,
 }: {
   project: Project;
-  isExpanded: boolean;
-  onToggle: () => void;
 }) {
+  const [selectedImage, setSelectedImage] = useState(0);
+  const dragStartX = useRef<number | null>(null);
+  const ignoreNextClick = useRef(false);
+
+  useEffect(() => {
+    if (project.images.length < 2) return;
+    const interval = window.setInterval(() => {
+      setSelectedImage((current) => (current + 1) % project.images.length);
+    }, 4500);
+    return () => window.clearInterval(interval);
+  }, [project.images.length]);
+
+  const moveImage = (direction: number) => {
+    setSelectedImage((current) =>
+      (current + direction + project.images.length) % project.images.length,
+    );
+  };
+
+  const finishSwipe = (endX: number) => {
+    if (dragStartX.current === null) return;
+    const distance = endX - dragStartX.current;
+    if (Math.abs(distance) > 40) {
+      moveImage(distance < 0 ? 1 : -1);
+      ignoreNextClick.current = true;
+      window.setTimeout(() => {
+        ignoreNextClick.current = false;
+      }, 350);
+    }
+    dragStartX.current = null;
+  };
+
   return (
-    <article className="card group flex flex-col overflow-hidden hover:border-teal-400 hover:shadow-lg hover:shadow-teal-500/5">
-      {/* Screenshot placeholder */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-cream-300 to-cream-400">
-        <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cream-100 shadow-sm">
-            <Github className="h-6 w-6 text-ink-400" />
-          </div>
-          <p className="text-sm font-medium text-ink-400">
-            {project.screenshotHint}
-          </p>
-          <p className="rounded-full bg-mint-300/15 px-3 py-1 text-xs font-medium text-mint-300">
-            Screenshot needed — see notes below
-          </p>
+    <article data-reveal className="card group flex flex-col overflow-hidden hover:border-teal-400 hover:shadow-lg hover:shadow-teal-500/5">
+      <div
+        data-reveal-image
+        className="relative aspect-[16/10] touch-pan-y cursor-grab overflow-hidden bg-cream-300 active:cursor-grabbing"
+        role="region"
+        aria-label={`${project.title} screenshots`}
+        aria-roledescription="carousel"
+        onPointerDown={(event) => {
+          if ((event.target as HTMLElement).closest?.('button')) return;
+          dragStartX.current = event.clientX;
+        }}
+        onPointerUp={(event) => finishSwipe(event.clientX)}
+        onPointerCancel={() => {
+          dragStartX.current = null;
+        }}
+      >
+        <div
+          className="flex h-full transition-transform duration-500 ease-out"
+          style={{
+            transform: `translateX(-${(selectedImage / project.images.length) * 100}%)`,
+          }}
+          onClick={() => {
+            if (ignoreNextClick.current) {
+              ignoreNextClick.current = false;
+              return;
+            }
+            moveImage(1);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              moveImage(1);
+            }
+          }}
+          role="button"
+          tabIndex={0}
+          aria-label={`Advance ${project.title} screenshots`}
+        >
+          {project.images.map((image, index) => (
+            <img
+              key={image}
+              src={image}
+              alt={`${project.title} screenshot ${index + 1}`}
+              className="h-full w-full flex-none object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => moveImage(-1)}
+          aria-label={`Previous ${project.title} screenshot`}
+          className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-cream-50/30 bg-cream-50/80 text-ink-50 backdrop-blur-sm transition hover:bg-teal-500 hover:text-cream-50 focus-ring"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => moveImage(1)}
+          aria-label={`Next ${project.title} screenshot`}
+          className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-cream-50/30 bg-cream-50/80 text-ink-50 backdrop-blur-sm transition hover:bg-teal-500 hover:text-cream-50 focus-ring"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+        <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
+          {project.images.map((_, index) => (
+            <span
+              key={index}
+              aria-hidden="true"
+              className={`h-1 rounded-full transition-all ${
+                selectedImage === index ? 'w-6 bg-teal-300' : 'w-2 bg-cream-50/70'
+              }`}
+            />
+          ))}
         </div>
       </div>
 
@@ -124,42 +212,6 @@ function ProjectCard({
           ))}
         </div>
 
-        {/* Expandable details */}
-        <button
-          onClick={onToggle}
-          className="mt-4 flex items-center gap-1 text-sm font-medium text-teal-400 transition-colors hover:text-teal-300 focus-ring rounded"
-        >
-          <ChevronDown
-            className={`h-4 w-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
-          />
-          {isExpanded ? 'Hide details' : 'View details'}
-        </button>
-
-        {isExpanded && (
-          <div className="mt-4 space-y-4 border-t border-cream-400 pt-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">
-                Key features
-              </p>
-              <ul className="mt-2 space-y-1.5">
-                {project.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-sm text-ink-300">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-mint-300" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">
-                My contribution
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-ink-300">
-                {project.contribution}
-              </p>
-            </div>
-          </div>
-        )}
       </div>
     </article>
   );

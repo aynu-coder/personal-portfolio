@@ -1,20 +1,36 @@
+import { useRef } from 'react';
 import { Mail, Phone, Github, ExternalLink, MapPin } from 'lucide-react';
+import { useSectionMotion } from '@/hooks/useSectionMotion';
+import { publicImage } from '@/utils/publicImage';
 
 export function Contact() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useSectionMotion(sectionRef);
+
   return (
-    <section id="contact" className="bg-cream-100 py-20 lg:py-28">
+    <section ref={sectionRef} id="contact" className="bg-cream-100 py-20 lg:py-28">
       <div className="mx-auto max-w-content px-6">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-amber-400">
+            <div data-reveal className="mb-6 flex items-center gap-4">
+              <img
+                src={publicImage('/images/portfolio/profile/photo_2026-04-25_17-06-19.png')}
+                alt="Aynalem Eshetu"
+                className="h-16 w-16 rounded-full border-2 border-amber-400 bg-black object-cover object-[center_25%]"
+                loading="lazy"
+                decoding="async"
+              />
+              <p className="text-sm font-medium text-ink-300">Let’s connect</p>
+            </div>
+            <p data-reveal className="text-sm font-semibold uppercase tracking-wider text-amber-400">
               Contact
             </p>
-            <h2 className="section-heading mt-3 text-3xl text-ink-50 sm:text-4xl lg:text-5xl">
+            <h2 data-reveal className="section-heading mt-3 text-3xl text-ink-50 sm:text-4xl lg:text-5xl">
               Let's build something
               <br />
               together.
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-ink-300">
+            <p data-reveal className="mt-6 max-w-md text-base leading-relaxed text-ink-300">
               Whether you need a web application, a brand identity, or both — I'm
               open to internships, freelance projects, and collaborations.
               Reach out through any of the channels below.
@@ -22,6 +38,7 @@ export function Contact() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
+                data-reveal
                 href="mailto:aynuaynu65@gmail.com"
                 className="inline-flex items-center gap-2 rounded-xl bg-teal-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-400 focus-ring"
               >
@@ -29,6 +46,7 @@ export function Contact() {
                 Send an email
               </a>
               <a
+                data-reveal
                 href="tel:+251973880895"
                 className="inline-flex items-center gap-2 rounded-xl border border-cream-400 px-6 py-3 text-sm font-semibold text-ink-100 transition-colors hover:border-amber-400 hover:text-amber-400 focus-ring"
               >
@@ -82,6 +100,7 @@ export function Contact() {
             ].map((item) => (
               <a
                 key={item.label}
+                data-reveal
                 href={item.href ?? '#'}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}

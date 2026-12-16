@@ -1,22 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --color-bg: #0B1120;
-  --color-surface: #152037;
-  --color-text: #F0F4FA;
-  --color-text-secondary: #A8B5CC;
-  --color-primary: #176BFF;
-  --color-primary-light: #4D8BFF;
-  --color-accent: #00D9FF;
-  --color-accent-light: #4DE1FF;
-  --color-mint: #70F5D5;
-  --color-border: #1C2842;
+  --color-bg: #0A0908;
+  --color-surface: #171512;
+  --color-text: #F5F0E7;
+  --color-text-secondary: #B5A995;
+  --color-primary: #875B08;
+  --color-primary-light: #FFC94A;
+  --color-accent: #F2AE24;
+  --color-accent-light: #FFD36B;
+  --color-mint: #C9B48B;
+  --color-border: #29251F;
   --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
@@ -33,16 +33,16 @@ body {
 }
 
 ::selection {
-  background-color: rgba(0, 217, 255, 0.2);
-  color: var(--color-accent);
+  background-color: rgba(201, 168, 110, 0.25);
+  color: #F5F0E7;
 }
 
 @layer components {
   .section-heading {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 0.98;
   }
 
   .tag {
@@ -50,7 +50,7 @@ body {
   }
 
   .card {
-    @apply bg-cream-200 rounded-2xl border border-cream-300 transition-all duration-300;
+    @apply bg-cream-200 rounded-md border border-cream-300 transition-all duration-300;
   }
 
   .link-underline {
