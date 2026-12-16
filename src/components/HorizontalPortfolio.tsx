@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import {
   ArrowDownRight,
@@ -15,8 +15,17 @@ import {
 import { creativeWorks, projects, skills, certificates } from '@/data/portfolio';
 import { publicImage } from '@/utils/publicImage';
 
-const portrait = publicImage('/images/portfolio/profile/photo_2026-04-25_17-06-19.png');
+const portrait = publicImage('/images/portfolio/profile/photo_2026-04-25_17-06-19.webp');
 const pageLabels = ['Hello', 'About', 'Skills', 'Projects', 'Graphics', 'Achievement', 'Contact'];
+
+const allPortfolioImages = Array.from(
+  new Set([
+    portrait,
+    ...projects.flatMap((item) => item.images),
+    ...creativeWorks.flatMap((item) => item.images),
+    ...certificates.flatMap((item) => (item.image ? [item.image] : [])),
+  ]),
+);
 
 const skillGroups: { label: string; values: string[] }[] = [
   { label: 'Languages', values: skills.languages },
@@ -27,29 +36,92 @@ const skillGroups: { label: string; values: string[] }[] = [
 ];
 
 function Portrait({ className = '' }: { className?: string }) {
+  const orbGradientId = useId();
   return (
     <div className={`relative aspect-square rounded-full border-[5px] border-amber-400 bg-black p-1 shadow-[0_0_42px_rgba(242,174,36,0.2)] ${className}`}>
       <img
         src={portrait}
         alt="Aynalem Eshetu"
-        className="h-full w-full rounded-full object-cover object-[center_25%]"
-        decoding="async"
+        className="relative z-10 h-full w-full rounded-full object-cover object-[center_25%]"
+        loading="eager"
+        decoding="sync"
       />
+      <svg
+        viewBox="-26 -26 252 252"
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-5 z-20 h-[calc(100%+2.5rem)] w-[calc(100%+2.5rem)] overflow-visible"
+      >
+        <defs>
+          <radialGradient id={orbGradientId} cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stopColor="#FFE699" />
+            <stop offset="55%" stopColor="#F2AE24" />
+            <stop offset="100%" stopColor="#B77907" />
+          </radialGradient>
+        </defs>
+        <circle
+          cx="100"
+          cy="100"
+          r="116"
+          fill="none"
+          stroke="#F2AE24"
+          strokeOpacity="0.68"
+          strokeWidth="1.5"
+        />
+        <g data-orbit-ring>
+          <circle cx="100" cy="-16" r="6.5" fill={`url(#${orbGradientId})`} />
+          <circle cx="216" cy="100" r="5" fill={`url(#${orbGradientId})`} />
+          <circle cx="100" cy="216" r="6.5" fill={`url(#${orbGradientId})`} />
+          <circle cx="-16" cy="100" r="5" fill={`url(#${orbGradientId})`} />
+        </g>
+      </svg>
     </div>
   );
 }
+
+const networkNodes: [number, number, number][] = [
+  [38, 42, 4.5],
+  [82, 28, 10],
+  [136, 36, 4],
+  [184, 52, 13],
+  [234, 34, 3.5],
+  [54, 96, 12],
+  [104, 88, 7.5],
+  [154, 106, 9],
+  [208, 102, 7],
+  [250, 86, 4],
+  [44, 152, 5.5],
+  [92, 142, 7],
+  [144, 158, 10.5],
+  [192, 154, 8],
+  [236, 148, 4],
+  [88, 198, 11.5],
+  [156, 212, 9.5],
+  [206, 198, 4.5],
+  [124, 232, 3.5],
+];
+
+const networkEdges: [number, number][] = [
+  [0, 1], [1, 2], [1, 5], [1, 6], [2, 3], [3, 4], [3, 6], [3, 7], [3, 8],
+  [4, 9], [5, 6], [5, 10], [5, 11], [6, 7], [6, 11], [6, 12], [7, 8], [7, 12],
+  [7, 13], [8, 9], [8, 13], [8, 14], [10, 11], [10, 15], [11, 12], [11, 15],
+  [12, 13], [12, 15], [12, 16], [13, 14], [13, 16], [13, 17], [14, 17], [15, 16],
+  [15, 18], [16, 18], [16, 17],
+];
 
 function SlideFrame({
   id,
   page,
   children,
   tone = 'bg-cream-50',
+  showNetwork = false,
 }: {
   id: string;
   page: number;
   children: React.ReactNode;
   tone?: string;
+  showNetwork?: boolean;
 }) {
+  const nodeGradId = useId();
   return (
     <section
       id={id}
@@ -57,8 +129,77 @@ function SlideFrame({
       aria-label={`${pageLabels[page]} page`}
       className={`relative h-full w-screen flex-none overflow-hidden ${tone}`}
     >
+      {/* First corner circle */}
       <div className="pointer-events-none absolute -right-28 -top-36 h-96 w-96 rounded-full border border-amber-400/20" />
-      <div className="pointer-events-none absolute -bottom-32 -left-28 h-80 w-80 rounded-full bg-teal-500/15 blur-3xl" />
+
+      {/* Network constellation graphic (shown only on 2 pages) */}
+      {showNetwork && (
+        <svg
+          data-bg-shape="0"
+          viewBox="0 0 280 250"
+          aria-hidden="true"
+          className="pointer-events-none absolute left-2 top-14 h-56 w-64 sm:left-8 sm:top-16 sm:h-80 sm:w-96"
+        >
+          <defs>
+            <radialGradient id={nodeGradId} cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#FFE699" stopOpacity="0.6" />
+              <stop offset="60%" stopColor="#F2AE24" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#875B08" stopOpacity="0.35" />
+            </radialGradient>
+          </defs>
+          {networkEdges.map(([a, b]) => (
+            <line
+              key={`${a}-${b}`}
+              x1={networkNodes[a][0]}
+              y1={networkNodes[a][1]}
+              x2={networkNodes[b][0]}
+              y2={networkNodes[b][1]}
+              stroke="#C9B48B"
+              strokeOpacity="0.24"
+              strokeWidth="1.2"
+            />
+          ))}
+          {networkNodes.map(([cx, cy, r], index) => (
+            <circle
+              key={index}
+              cx={cx}
+              cy={cy}
+              r={r}
+              fill={`url(#${nodeGradId})`}
+            />
+          ))}
+        </svg>
+      )}
+
+      {/* Big Shape 2: Offset rotated diamond pair (bottom-right) */}
+      <svg
+        data-bg-shape="1"
+        viewBox="0 0 120 120"
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 right-4 h-44 w-44 sm:bottom-12 sm:right-12 sm:h-60 sm:w-60"
+      >
+        <rect
+          x="26"
+          y="26"
+          width="56"
+          height="56"
+          transform="rotate(45 54 54)"
+          fill="#875B08"
+          fillOpacity="0.2"
+        />
+        <rect
+          x="35"
+          y="26"
+          width="56"
+          height="56"
+          transform="rotate(45 63 54)"
+          fill="none"
+          stroke="#F2AE24"
+          strokeOpacity="0.28"
+          strokeWidth="2.4"
+        />
+      </svg>
+
       {children}
     </section>
   );
@@ -79,15 +220,62 @@ export function HorizontalPortfolio() {
   const [creativeImageIndex, setCreativeImageIndex] = useState(0);
 
   useEffect(() => {
+    const preloaded = allPortfolioImages.map((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      img.decode?.().catch(() => {});
+      return img;
+    });
+    return () => {
+      preloaded.length = 0;
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || prefersReducedMotion.current) return;
+
+    const ctx = gsap.context(() => {
+      const orbitRings = gsap.utils.toArray<SVGGElement>('[data-orbit-ring]', root);
+      orbitRings.forEach((ring) => {
+        gsap.to(ring, {
+          rotation: 360,
+          svgOrigin: '100 100',
+          duration: 14,
+          ease: 'none',
+          repeat: -1,
+        });
+      });
+
+      const bgShapes = gsap.utils.toArray<HTMLElement>('[data-bg-shape]', root);
+      bgShapes.forEach((shape, index) => {
+        const isFirst = index % 2 === 0;
+        gsap.to(shape, {
+          x: isFirst ? 18 : -20,
+          y: isFirst ? -16 : 16,
+          rotation: isFirst ? -6 : 8,
+          duration: isFirst ? 3.4 : 4.0,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true,
+        });
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
     const root = rootRef.current;
     const track = trackRef.current;
     if (!root || !track) return;
 
-    const duration = prefersReducedMotion.current ? 0 : 1.15;
+    const duration = prefersReducedMotion.current ? 0 : 0.36;
     const pageTween = gsap.to(track, {
       x: -window.innerWidth * activePage,
       duration,
-      ease: 'power3.inOut',
+      ease: 'power3.out',
       overwrite: true,
     });
     const ctx = gsap.context(() => {
@@ -96,8 +284,8 @@ export function HorizontalPortfolio() {
       if (reveals?.length && !prefersReducedMotion.current) {
         gsap.fromTo(
           reveals,
-          { autoAlpha: 0, y: 22 },
-          { autoAlpha: 1, y: 0, duration: 0.85, stagger: 0.1, ease: 'power2.out', delay: 0.25 },
+          { autoAlpha: 0, y: 10 },
+          { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.025, ease: 'power2.out', delay: 0 },
         );
       }
     }, root);
@@ -109,15 +297,76 @@ export function HorizontalPortfolio() {
   }, [activePage]);
 
   useEffect(() => {
+    if (activePage !== 3 || prefersReducedMotion.current) return;
     const root = rootRef.current;
-    const activeSlide = root?.querySelector<HTMLElement>(`[data-slide="${activePage}"]`);
-    const media = activeSlide?.querySelector<HTMLElement>('[data-current-media]');
-    if (!root || !media || prefersReducedMotion.current) return;
+    const stage = root?.querySelector<HTMLElement>('[data-project-stage]');
+    if (!root || !stage) return;
+
+    const motionKind = (projectIndex + projectImageIndex) % 3;
     const ctx = gsap.context(() => {
-      gsap.fromTo(media, { autoAlpha: 0, scale: 1.025 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'power2.out' });
+      gsap.set(stage, { x: 0, y: 0, rotation: 0, rotationX: 0, rotationY: 0, scale: 1 });
+
+      if (motionKind === 0) {
+        // Up and down floating showcase movement
+        gsap.timeline()
+          .fromTo(stage, { y: 18 }, { y: -8, duration: 0.45, ease: 'power2.out' })
+          .to(stage, {
+            y: 8,
+            duration: 1.5,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+          });
+      } else if (motionKind === 1) {
+        // Tactile shake then gentle float
+        gsap.timeline()
+          .to(stage, { x: -9, rotation: -1.4, duration: 0.08, ease: 'power1.inOut' })
+          .to(stage, { x: 9, rotation: 1.4, duration: 0.08, ease: 'power1.inOut' })
+          .to(stage, { x: -6, rotation: -0.9, duration: 0.08, ease: 'power1.inOut' })
+          .to(stage, { x: 5, rotation: 0.7, duration: 0.08, ease: 'power1.inOut' })
+          .to(stage, { x: 0, rotation: 0, duration: 0.12, ease: 'power2.out' })
+          .to(stage, {
+            y: -6,
+            duration: 1.4,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+          });
+      } else {
+        // 3D perspective tilt & zoom sway
+        gsap.fromTo(
+          stage,
+          { scale: 0.97, rotateY: -4, rotateX: 2 },
+          {
+            scale: 1.025,
+            rotateY: 4,
+            rotateX: -2,
+            duration: 2.1,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+          },
+        );
+      }
     }, root);
+
     return () => ctx.revert();
-  }, [activePage, projectImageIndex, projectIndex, creativeImageIndex, creativeIndex]);
+  }, [activePage, projectIndex, projectImageIndex]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowRight') {
+        setIsPlaying(false);
+        setActivePage((page) => Math.min(page + 1, pageLabels.length - 1));
+      }
+      if (event.key === 'ArrowLeft') {
+        setIsPlaying(false);
+        setActivePage((page) => Math.max(0, page - 1));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     const onResize = () => {
@@ -135,14 +384,14 @@ export function HorizontalPortfolio() {
       const timer = window.setInterval(() => {
         setProjectIndex((index) => (index + 1) % projects.length);
         setProjectImageIndex(0);
-      }, 5000);
+      }, 3200);
       return () => window.clearInterval(timer);
     }
     if (activePage === 4) {
       const timer = window.setInterval(() => {
         setCreativeIndex((index) => (index + 1) % creativeWorks.length);
         setCreativeImageIndex(0);
-      }, 5000);
+      }, 3200);
       return () => window.clearInterval(timer);
     }
   }, [activePage, isPlaying]);
@@ -157,7 +406,7 @@ export function HorizontalPortfolio() {
       } else {
         setCreativeImageIndex((index) => (index + 1) % item.images.length);
       }
-    }, 2500);
+    }, 1600);
     return () => window.clearInterval(timer);
   }, [activePage, creativeIndex, isPlaying, projectIndex]);
 
@@ -167,7 +416,7 @@ export function HorizontalPortfolio() {
       setIsPlaying(false);
       return;
     }
-    const delays = [7000, 9500, 11000, projects.length * 5000, creativeWorks.length * 5000, 10000];
+    const delays = [4000, 5000, 5500, projects.length * 3200, creativeWorks.length * 3200, 5500];
     const timer = window.setTimeout(() => setActivePage((page) => page + 1), delays[activePage]);
     return () => window.clearTimeout(timer);
   }, [activePage, isPlaying]);
@@ -187,9 +436,7 @@ export function HorizontalPortfolio() {
   };
 
   const project = projects[projectIndex];
-  const projectImage = project.images[projectImageIndex % project.images.length];
   const creative = creativeWorks[creativeIndex];
-  const creativeImage = creative.images[creativeImageIndex % creative.images.length];
   const softenLogoMatte = ['BRAVO Logo', 'Bridgeport Consulting Logo', 'LELACON Logo'].includes(creative.title);
   const certificate = certificates[0];
 
@@ -199,13 +446,9 @@ export function HorizontalPortfolio() {
       className="fixed inset-0 z-0 h-[100svh] w-screen overflow-hidden bg-cream-50 text-ink-50"
       onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
       onTouchEnd={(event) => pauseForTouchSwipe(event.changedTouches[0]?.clientX ?? 0)}
-      onKeyDown={(event) => {
-        if (event.key === 'ArrowRight') { setIsPlaying(false); goTo(activePage + 1); }
-        if (event.key === 'ArrowLeft') { setIsPlaying(false); goTo(activePage - 1); }
-      }}
     >
       <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
-        <button onClick={() => goTo(0)} className="font-display text-lg font-bold tracking-tight text-ink-50 focus-ring rounded">
+        <button onClick={() => { setIsPlaying(false); goTo(0); }} className="font-display text-lg font-bold tracking-tight text-ink-50 focus-ring rounded">
           Aynalem<span className="text-amber-400">.</span>
         </button>
         <nav aria-label="Portfolio pages" className="hidden items-center gap-5 md:flex">
@@ -228,8 +471,8 @@ export function HorizontalPortfolio() {
         className="flex h-full w-max will-change-transform"
         aria-label="Horizontal portfolio presentation. Use left and right arrow keys to change pages."
       >
-        <SlideFrame id="top" page={0}>
-          <div className="mx-auto grid h-full max-w-content grid-cols-[minmax(0,1fr)_minmax(96px,32vw)] items-center gap-3 px-4 pb-20 pt-24 sm:gap-8 sm:px-6 md:grid-cols-[1.15fr_0.85fr] lg:px-12">
+        <SlideFrame id="top" page={0} showNetwork>
+          <div className="mx-auto grid h-full max-w-content grid-cols-[minmax(0,1fr)_minmax(112px,36vw)] items-center gap-3 px-4 pb-20 pt-24 sm:gap-8 sm:px-6 md:grid-cols-[1.08fr_0.92fr] lg:px-12">
             <div className="relative z-10">
               <p data-slide-reveal className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-400">Welcome to my portfolio</p>
               <h1 data-slide-reveal className="section-heading mt-5 text-3xl font-bold text-ink-50 sm:text-6xl lg:text-7xl">
@@ -238,12 +481,11 @@ export function HorizontalPortfolio() {
               <p data-slide-reveal className="mt-5 max-w-xl text-lg leading-relaxed text-ink-300">
                 Software Engineering student and web developer creating practical, thoughtful digital experiences.
               </p>
-              <button data-slide-reveal onClick={() => goTo(1)} className="mt-8 inline-flex items-center gap-3 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-cream-50 transition hover:bg-amber-300 focus-ring">
+              <button data-slide-reveal onClick={() => { setIsPlaying(false); goTo(1); }} className="mt-8 inline-flex items-center gap-3 rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-cream-50 transition hover:bg-amber-300 focus-ring">
                 Meet me <ArrowDownRight className="h-4 w-4" />
               </button>
             </div>
-            <div data-slide-reveal className="relative mx-auto w-full max-w-[12rem] md:w-[min(34vw,26rem)] md:max-w-none">
-              <div className="absolute -inset-5 rounded-full border border-amber-400/70" />
+            <div className="relative mx-auto w-full max-w-[13.5rem] md:w-[min(37vw,29rem)] md:max-w-none">
               <Portrait className="relative z-10 w-full" />
             </div>
           </div>
@@ -251,7 +493,7 @@ export function HorizontalPortfolio() {
 
         <SlideFrame id="about" page={1} tone="bg-cream-100">
           <div className="mx-auto grid h-full max-w-content items-center gap-8 px-6 pb-20 pt-24 md:grid-cols-[0.75fr_1.25fr] lg:gap-14 lg:px-12">
-            <div data-slide-reveal className="mx-auto w-[min(32vw,10rem)] md:w-full md:max-w-[21rem]">
+            <div className="mx-auto w-[min(32vw,10rem)] md:w-full md:max-w-[21rem]">
               <Portrait className="w-full" />
             </div>
             <div>
@@ -273,11 +515,18 @@ export function HorizontalPortfolio() {
           </div>
         </SlideFrame>
 
-        <SlideFrame id="skills" page={2}>
-          <div className="mx-auto grid h-full max-w-content items-center gap-7 px-6 pb-20 pt-24 md:grid-cols-[1fr_1.2fr] lg:gap-12 lg:px-12">
-            <div data-slide-reveal className="overflow-hidden rounded-2xl border border-cream-300 bg-cream-200 shadow-xl">
-              <img src={projects[0].images[0]} alt="Hospitality Management System screenshot" className="aspect-[16/7] w-full object-cover object-top md:aspect-[4/3]" decoding="async" />
-              <p className="p-3 text-xs font-medium text-ink-300">A project built with these tools</p>
+        <SlideFrame id="skills" page={2} showNetwork>
+          <div className="mx-auto grid h-full max-w-content items-center gap-7 px-6 pb-20 pt-24 md:grid-cols-[1.05fr_1.15fr] lg:gap-12 lg:px-12">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="col-span-2 overflow-hidden rounded-2xl border border-cream-300 bg-cream-200 shadow-xl">
+                <img src={projects[2].images[0]} alt="AgriFlow Ethiopia dashboard screenshot" className="aspect-[16/9] w-full object-cover object-top" loading="eager" decoding="sync" />
+              </div>
+              <div className="overflow-hidden rounded-xl border border-cream-300 bg-cream-300 shadow-lg">
+                <img src={creativeWorks[1].images[0]} alt="Ethio Green Organic Fertilizer design" className="aspect-[4/3] w-full object-contain" loading="eager" decoding="sync" />
+              </div>
+              <div className="overflow-hidden rounded-xl border border-cream-300 bg-cream-300 shadow-lg">
+                <img src={creativeWorks[0].images[0]} alt="BRAVO logo design" className="aspect-[4/3] w-full object-contain" loading="eager" decoding="sync" />
+              </div>
             </div>
             <div>
               <p data-slide-reveal className="text-xs font-semibold uppercase tracking-[0.24em] text-amber-400">Technical skills</p>
@@ -295,17 +544,35 @@ export function HorizontalPortfolio() {
         </SlideFrame>
 
         <SlideFrame id="work" page={3} tone="bg-cream-100">
-          <div className="mx-auto grid h-full max-w-content items-center gap-8 px-6 pb-20 pt-24 md:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:px-12">
-            <div className="relative" data-slide-reveal>
-              <div className="overflow-hidden rounded-2xl border border-cream-300 bg-cream-200 shadow-2xl">
-                <img data-current-media key={projectImage} src={projectImage} alt={`${project.title} screenshot`} className="aspect-[16/6] w-full object-cover object-top md:aspect-[16/10]" decoding="async" />
+          <div className="mx-auto grid h-full max-w-content items-center gap-8 px-6 pb-20 pt-24 md:grid-cols-[1.28fr_0.72fr] lg:gap-12 lg:px-12">
+            <div className="relative [perspective:900px]">
+              <div
+                data-project-stage
+                className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-cream-300 bg-cream-200 shadow-2xl will-change-transform md:aspect-[16/10]"
+              >
+                {projects.map((item, pIdx) =>
+                  item.images.map((imgSrc, iIdx) => {
+                    const isActive = pIdx === projectIndex && iIdx === projectImageIndex % item.images.length;
+                    return (
+                      <img
+                        key={imgSrc}
+                        src={imgSrc}
+                        alt={`${item.title} screenshot ${iIdx + 1}`}
+                        className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-200 ${isActive ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                        loading="eager"
+                        decoding="sync"
+                        aria-hidden={!isActive}
+                      />
+                    );
+                  }),
+                )}
               </div>
               <div className="mt-4 flex items-center justify-between">
                 <div className="flex gap-2">
                   <button onClick={() => { setProjectImageIndex((index) => (index + project.images.length - 1) % project.images.length); setIsPlaying(false); }} className="rounded-full border border-cream-300 p-2 text-ink-200 transition hover:text-amber-400 focus-ring" aria-label="Previous project image"><ArrowLeft className="h-4 w-4" /></button>
                   <button onClick={() => { setProjectImageIndex((index) => (index + 1) % project.images.length); setIsPlaying(false); }} className="rounded-full border border-cream-300 p-2 text-ink-200 transition hover:text-amber-400 focus-ring" aria-label="Next project image"><ArrowRight className="h-4 w-4" /></button>
                 </div>
-                <span className="font-mono text-xs text-ink-400">{String(projectIndex + 1).padStart(2, '0')} / 05</span>
+                <span className="font-mono text-xs text-ink-400">{String(projectIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
               </div>
             </div>
             <div>
@@ -326,10 +593,25 @@ export function HorizontalPortfolio() {
         </SlideFrame>
 
         <SlideFrame id="creative" page={4}>
-          <div className="mx-auto grid h-full max-w-content items-center gap-8 px-6 pb-20 pt-24 md:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:px-12">
-            <div data-slide-reveal className={`relative overflow-hidden rounded-2xl border border-cream-300 shadow-2xl ${softenLogoMatte ? 'bg-cream-300' : 'bg-cream-200'}`}>
-              <img data-current-media key={creativeImage} src={creativeImage} alt={`${creative.title} artwork`} className="aspect-[16/8] w-full object-contain md:aspect-[4/3]" decoding="async" />
-              <div className="absolute bottom-3 right-3 flex gap-2">
+          <div className="mx-auto grid h-full max-w-content items-center gap-8 px-6 pb-20 pt-24 md:grid-cols-[1.28fr_0.72fr] lg:gap-12 lg:px-12">
+            <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-cream-300 shadow-2xl ${softenLogoMatte ? 'bg-cream-300' : 'bg-cream-200'}`}>
+              {creativeWorks.map((item, cIdx) =>
+                item.images.map((imgSrc, iIdx) => {
+                  const isActive = cIdx === creativeIndex && iIdx === creativeImageIndex % item.images.length;
+                  return (
+                    <img
+                      key={imgSrc}
+                      src={imgSrc}
+                      alt={`${item.title} artwork ${iIdx + 1}`}
+                      className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 ${isActive ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                      loading="eager"
+                      decoding="sync"
+                      aria-hidden={!isActive}
+                    />
+                  );
+                }),
+              )}
+              <div className="absolute bottom-3 right-3 z-10 flex gap-2">
                 <button onClick={() => { setCreativeImageIndex((index) => (index + creative.images.length - 1) % creative.images.length); setIsPlaying(false); }} className="rounded-full bg-cream-50/90 p-2 text-ink-50 focus-ring" aria-label="Previous artwork image"><ArrowLeft className="h-4 w-4" /></button>
                 <button onClick={() => { setCreativeImageIndex((index) => (index + 1) % creative.images.length); setIsPlaying(false); }} className="rounded-full bg-cream-50/90 p-2 text-ink-50 focus-ring" aria-label="Next artwork image"><ArrowRight className="h-4 w-4" /></button>
               </div>
@@ -348,9 +630,9 @@ export function HorizontalPortfolio() {
         </SlideFrame>
 
         <SlideFrame id="certificates" page={5} tone="bg-cream-100">
-          <div className="mx-auto grid h-full max-w-content items-center gap-8 px-6 pb-20 pt-24 md:grid-cols-[1fr_1fr] lg:gap-14 lg:px-12">
-            <div data-slide-reveal className="overflow-hidden rounded-2xl border border-cream-300 bg-cream-200 shadow-2xl">
-              {certificate?.image && <img data-slide-reveal src={certificate.image} alt="First place hackathon certificate" className="aspect-[16/8] w-full object-contain md:aspect-[4/3]" decoding="async" />}
+          <div className="mx-auto grid h-full max-w-content items-center gap-8 px-6 pb-20 pt-24 md:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:px-12">
+            <div className="overflow-hidden rounded-2xl border border-cream-300 bg-cream-200 shadow-2xl">
+              {certificate?.image && <img src={certificate.image} alt="First place hackathon certificate" className="aspect-[4/3] w-full object-contain" loading="eager" decoding="sync" />}
             </div>
             <div>
               <p data-slide-reveal className="text-xs font-semibold uppercase tracking-[0.24em] text-amber-400">Achievement & certificate</p>
@@ -363,17 +645,9 @@ export function HorizontalPortfolio() {
         </SlideFrame>
 
         <SlideFrame id="contact" page={6}>
-          <div className="mx-auto grid h-full max-w-content items-center gap-8 px-6 pb-20 pt-24 md:grid-cols-[0.8fr_1.2fr] lg:gap-14 lg:px-12">
-            <div data-slide-reveal className="mx-auto grid w-full max-w-[22rem] grid-cols-2 gap-3 md:max-w-none">
-              <div className="col-span-2 overflow-hidden rounded-2xl border border-cream-300 bg-cream-300 shadow-xl">
-                <img src={projects[0].images[0]} alt="Hospitality Management System project" className="aspect-[16/9] w-full object-cover object-top" decoding="async" />
-              </div>
-              <div className="overflow-hidden rounded-xl border border-cream-300 bg-cream-300">
-                <img src={creativeWorks[1].images[0]} alt="Ethio Green Organic Fertilizer design" className="aspect-square w-full object-contain" decoding="async" />
-              </div>
-              <div className="overflow-hidden rounded-xl border border-cream-300 bg-cream-300">
-                <img src={creativeWorks[0].images[0]} alt="BRAVO logo design" className="aspect-square w-full object-contain" decoding="async" />
-              </div>
+          <div className="mx-auto grid h-full max-w-content items-center gap-8 px-6 pb-20 pt-24 md:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:px-12">
+            <div className="overflow-hidden rounded-2xl border border-cream-300 bg-cream-300 shadow-2xl">
+              <img src={projects[0].images[0]} alt="Hospitality Management System project" className="aspect-[16/10] w-full object-cover object-top md:aspect-[4/3]" loading="eager" decoding="sync" />
             </div>
             <div>
               <p data-slide-reveal className="text-xs font-semibold uppercase tracking-[0.24em] text-amber-400">Let’s connect</p>

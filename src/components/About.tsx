@@ -15,7 +15,7 @@ export function About() {
             <div className="mb-8 flex items-center gap-5">
               <div data-reveal-image className="relative h-28 w-28 shrink-0 rounded-full border-4 border-amber-400 bg-black p-1 shadow-[0_0_30px_rgba(242,174,36,0.2)] sm:h-36 sm:w-36">
                 <img
-                  src={publicImage('/images/portfolio/profile/photo_2026-04-25_17-06-19.png')}
+                  src={publicImage('/images/portfolio/profile/photo_2026-04-25_17-06-19.webp')}
                   alt="Aynalem Eshetu"
                   className="h-full w-full rounded-full object-cover object-[center_25%]"
                   loading="lazy"

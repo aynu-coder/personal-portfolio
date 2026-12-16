@@ -47,8 +47,8 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/aynu-coder/Service-and-hospitality-management',
     liveUrl: 'https://service-and-hospitality-management.vercel.app',
     images: [
-      publicImage('/images/portfolio/software/hospitallity%20management%201.png'),
-      publicImage('/images/portfolio/software/hospitallity%20management%202.png'),
+      publicImage('/images/portfolio/software/hospitallity%20management%201.webp'),
+      publicImage('/images/portfolio/software/hospitallity%20management%202.webp'),
     ],
     category: 'Hospitality',
   },
@@ -60,8 +60,8 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/aynu-coder/social-media-platform',
     liveUrl: 'https://social-media-platform-theta-six.vercel.app',
     images: [
-      publicImage('/images/portfolio/software/hercircle%20social%20midea%201.png'),
-      publicImage('/images/portfolio/software/hercircle%20social%20midea%202.png'),
+      publicImage('/images/portfolio/software/hercircle%20social%20midea%201.webp'),
+      publicImage('/images/portfolio/software/hercircle%20social%20midea%202.webp'),
     ],
     category: 'Social Media',
   },
@@ -73,8 +73,8 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/aynu-coder/Agri-Flow-Ethiopia',
     liveUrl: null,
     images: [
-      publicImage('/images/portfolio/software/agriflow%20ethiopia%201.png'),
-      publicImage('/images/portfolio/software/agriflow%20ethiopia%202.png'),
+      publicImage('/images/portfolio/software/agriflow%20ethiopia%201.webp'),
+      publicImage('/images/portfolio/software/agriflow%20ethiopia%202.webp'),
     ],
     category: 'AgriTech',
   },
@@ -86,8 +86,8 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/aynu-coder/Travel-planner-',
     liveUrl: 'https://travel-planner-aynucoder.vercel.app',
     images: [
-      publicImage('/images/portfolio/software/travel%20planer%201.png'),
-      publicImage('/images/portfolio/software/travel%20palner%202.png'),
+      publicImage('/images/portfolio/software/travel%20planer%201.webp'),
+      publicImage('/images/portfolio/software/travel%20palner%202.webp'),
     ],
     category: 'Travel',
   },
@@ -99,9 +99,9 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/aynu-coder/online-shopping-platform',
     liveUrl: null,
     images: [
-      publicImage('/images/portfolio/software/online%20shopping%201.png'),
-      publicImage('/images/portfolio/software/online%20shopping%202.png'),
-      publicImage('/images/portfolio/software/Screenshot%202026-12-12%20233403.png'),
+      publicImage('/images/portfolio/software/online%20shopping%201.webp'),
+      publicImage('/images/portfolio/software/online%20shopping%202.webp'),
+      publicImage('/images/portfolio/software/Screenshot%202026-12-12%20233403.webp'),
     ],
     category: 'E-Commerce',
   },
@@ -125,7 +125,7 @@ export const creativeWorks: CreativeWork[] = [
       'Fresh green packaging and labels for an organic fertilizer brand.',
     images: [
       publicImage('/images/portfolio/design/ethio%20green1.jpg'),
-      publicImage('/images/portfolio/design/ethio%20green%202.png'),
+      publicImage('/images/portfolio/design/ethio%20green%202.webp'),
     ],
     behanceUrl: 'https://www.behance.net/aynuaynu1',
   },
@@ -145,7 +145,7 @@ export const creativeWorks: CreativeWork[] = [
     description: 'A colorful book cover celebrating creativity and young readers.',
     images: [
       publicImage('/images/portfolio/design/plocolo.jpg'),
-      publicImage('/images/portfolio/design/plocolo2.png'),
+      publicImage('/images/portfolio/design/plocolo2.webp'),
     ],
     behanceUrl: 'https://www.behance.net/aynuaynu1',
   },
@@ -165,7 +165,7 @@ export const creativeWorks: CreativeWork[] = [
     description: 'A strong construction logo inspired by structure and progress.',
     images: [
       publicImage('/images/portfolio/design/lelancon1.png'),
-      publicImage('/images/portfolio/design/lelancon2.png'),
+      publicImage('/images/portfolio/design/lelancon2.webp'),
     ],
     behanceUrl: 'https://www.behance.net/aynuaynu1',
   },

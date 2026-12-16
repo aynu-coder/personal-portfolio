@@ -14,7 +14,7 @@ export function Contact() {
           <div>
             <div data-reveal className="mb-6 flex items-center gap-4">
               <img
-                src={publicImage('/images/portfolio/profile/photo_2026-04-25_17-06-19.png')}
+                src={publicImage('/images/portfolio/profile/photo_2026-04-25_17-06-19.webp')}
                 alt="Aynalem Eshetu"
                 className="h-16 w-16 rounded-full border-2 border-amber-400 bg-black object-cover object-[center_25%]"
                 loading="lazy"

@@ -170,7 +170,7 @@ export function Hero() {
             </div>
             <img
               data-hero-profile-image
-              src={publicImage('/images/portfolio/profile/photo_2026-04-25_17-06-19.png')}
+              src={publicImage('/images/portfolio/profile/photo_2026-04-25_17-06-19.webp')}
               alt="Portrait of Aynalem Eshetu"
               className="absolute inset-0 z-10 h-full w-full object-cover object-[center_25%]"
               onError={(event) => {
