@@ -120,7 +120,7 @@ export function Hero() {
         </h1>
 
         <p data-hero-intro className="mt-6 max-w-xl text-lg leading-relaxed text-ink-300">
-          I'm Aynalem Eshetu — a final-year Software Engineering student at
+          I'm Aynalem Eshetu — a 4th-year Software Engineering student at
           Bahir Dar University who builds web applications and designs visual
           identities. I work at the intersection of code and craft.
         </p>

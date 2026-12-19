@@ -35,7 +35,7 @@ export function About() {
             </div>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-300">
               <p data-reveal>
-                I'm Aynalem Eshetu, a final-year Software Engineering student at
+                I'm Aynalem Eshetu, a 4th-year Software Engineering student at
                 Bahir Dar University in Ethiopia. My technical work spans
                 full-stack web development, from PHP and MySQL backends to React
                 frontends, along with projects in Java, C, and Python.
@@ -61,7 +61,7 @@ export function About() {
                 icon: GraduationCap,
                 title: 'Software Engineering Student',
                 detail:
-                  'Final year at Bahir Dar University — studying algorithms, databases, OOP, web development, and software design.',
+                  '4th year at Bahir Dar University — studying algorithms, databases, OOP, web development, and software design.',
               },
               {
                 icon: Code2,

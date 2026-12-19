@@ -501,7 +501,7 @@ export function HorizontalPortfolio() {
               <h2 data-slide-reveal className="section-heading mt-3 text-4xl font-bold text-ink-50 sm:text-5xl lg:text-6xl">Aynalem Eshetu</h2>
               <p data-slide-reveal className="mt-3 text-lg font-medium text-teal-300">Software Engineering Student & Web Developer</p>
               <p data-slide-reveal className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-300 sm:text-base">
-                I’m a final-year Software Engineering student at Bahir Dar University in Ethiopia. I build full-stack web applications with tools including React, PHP, and MySQL.
+                I’m a 4th-year Software Engineering student at Bahir Dar University in Ethiopia. I build full-stack web applications with tools including React, PHP, and MySQL.
               </p>
               <p data-slide-reveal className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-300 sm:text-base">
                 I also work in graphic design, branding, and video editing. Combining engineering and visual design helps me create products that are useful and considered.
